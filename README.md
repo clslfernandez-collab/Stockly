@@ -12,89 +12,64 @@ Integrantes:
 
 ### 1. Descripción del proyecto
 
-Stockly es una plataforma web desarrollada con Python y Django, diseñada para ayudar a pequeños y medianos negocios a gestionar y controlar sus inventarios de manera eficiente.
+Stockly es una plataforma web desarrollada con Python y Django, que permite a pequeños y medianos negocios gestionar y controlar sus inventarios de manera organizada y eficiente.
 
-El sistema permite administrar productos, categorías, proveedores, ventas y movimientos de inventario desde una sola plataforma.
-
-Además, incorpora alertas automáticas y herramientas de análisis que facilitan la toma de decisiones comerciales, permitiendo identificar productos agotados, existencias bajas, próximos vencimientos y necesidades de reposición.
+El sistema permite administrar productos, controlar existencias, registrar ventas, gestionar proveedores y consultar movimientos de inventario. Además, facilita la identificación de productos agotados, existencias bajas y necesidades de reposición.
 
 ### 2. Problemática que resuelve
 
-Muchos pequeños y medianos negocios administran sus inventarios de forma manual o mediante hojas de cálculo, lo que puede ocasionar:
+Muchos pequeños negocios realizan el control de sus inventarios manualmente o mediante hojas de cálculo, lo que puede ocasionar errores, pérdidas económicas y dificultades para administrar sus productos.
 
-- Pérdida de información sobre los productos.
-- Errores en el control de existencias.
+Entre los principales problemas se encuentran:
+
+- Falta de control sobre las cantidades disponibles.
 - Desconocimiento de los productos agotados.
-- Dificultades para identificar productos con baja rotación.
-- Problemas en el seguimiento de ventas y compras.
-- Pérdidas económicas por productos vencidos.
-- Falta de información para tomar decisiones comerciales.
+- Dificultades para registrar ventas y movimientos.
+- Pérdida de información sobre los productos.
+- Falta de control sobre los productos próximos a caducar.
+- Problemas para identificar cuándo realizar nuevas compras.
 
-Stockly busca solucionar estas dificultades mediante un sistema centralizado que automatiza el control del inventario y proporciona información actualizada para mejorar la administración del negocio.
+Stockly busca solucionar estas dificultades mediante una plataforma centralizada que permita gestionar los inventarios y mejorar la toma de decisiones de los negocios.
 
-### 3. Características principales del sitio
+### 3. Características claves del sitio
 
-El sistema contará con las siguientes funcionalidades:
-
-- **Dashboard:** panel principal con estadísticas e indicadores del negocio.
+- **Dashboard:** visualización de estadísticas generales del negocio.
 - **Gestión de productos:** registro, consulta, edición y desactivación de productos.
-- **Control de inventario:** seguimiento de existencias, cantidades disponibles y niveles mínimos.
-- **Gestión de categorías:** organización y clasificación de productos.
-- **Movimientos:** registro de entradas, salidas, ajustes y devoluciones.
-- **Proveedores:** administración de información y relaciones comerciales con proveedores.
-- **Ventas:** registro de ventas, cálculo de totales y actualización automática del inventario.
-- **Alertas inteligentes:** notificaciones de stock bajo, productos agotados y próximos a caducar.
-- **Reportes:** generación de estadísticas y análisis de inventario y ventas.
-- **Exportaciones:** descarga de reportes en formatos Excel y PDF.
-- **Usuarios y roles:** administración de usuarios mediante permisos diferenciados.
-- **Configuración:** personalización de los datos y preferencias de cada negocio.
-- **Seguridad:** autenticación, autorización y separación de información entre negocios.
+- **Control de inventario:** seguimiento de existencias y cantidades disponibles.
+- **Categorías:** organización y clasificación de productos.
+- **Movimientos:** registro de entradas, salidas y ajustes de inventario.
+- **Proveedores:** administración de información de proveedores.
+- **Ventas:** registro de ventas y actualización automática de existencias.
+- **Alertas:** notificaciones de productos con stock bajo, agotados o próximos a caducar.
+- **Reportes:** consulta de información y estadísticas del inventario.
+- **Usuarios:** administración de cuentas y roles de acceso.
 
-### 4. Arquitectura cliente-servidor
+### 4. Diagrama de arquitectura cliente-servidor
 
-Stockly utiliza una arquitectura cliente-servidor en la que el navegador realiza peticiones al servidor Django, que procesa la información y se comunica con la base de datos.
+Stockly utiliza una arquitectura cliente-servidor. El navegador permite al usuario interactuar con la plataforma y enviar solicitudes al servidor Django, que procesa la información y se comunica con la base de datos.
 
-#### Diagrama de arquitectura
+#### Diagrama
 
 ```mermaid
 flowchart TD
-    A["CLIENTE<br/>Navegador web"] <-->|"Peticiones y respuestas HTTP/HTTPS"| B["SERVIDOR<br/>Django"]
-    B <-->|"Consultas y operaciones mediante Django ORM"| C[("BASE DE DATOS<br/>SQLite")]
-    B --> D["HTML + CSS + JavaScript"]
+    A["NAVEGADOR WEB<br/>Cliente"] <-->|"Peticiones y respuestas HTTP"| B["DJANGO<br/>Servidor"]
+    B <-->|"Consultas y operaciones"| C[("BASE DE DATOS<br/>SQLite")]
+    B --> D["HTML y CSS"]
     D --> A
 ```
 
-#### Descripción de los componentes
+**Componentes:**
 
-**Cliente (Navegador):**
+- **Navegador:** permite visualizar e interactuar con la aplicación web.
+- **Django:** procesa las solicitudes, ejecuta la lógica del sistema y gestiona los datos.
+- **Base de datos:** almacena la información de usuarios, productos, proveedores, ventas y movimientos.
+- **HTML y CSS:** permiten estructurar y diseñar la interfaz de usuario.
 
-- Presenta la interfaz gráfica al usuario.
-- Permite interactuar con formularios, botones y tablas.
-- Envía solicitudes al servidor mediante HTTP/HTTPS.
-- Visualiza la información recibida.
+### 5. Diagrama del patrón MVT (Model-View-Template)
 
-**Servidor (Django):**
+Django utiliza el patrón MVT para organizar el funcionamiento de la aplicación, separando los datos, la lógica del sistema y la presentación visual.
 
-- Recibe y procesa las solicitudes.
-- Ejecuta la lógica del sistema.
-- Valida los datos ingresados.
-- Controla la autenticación y los permisos.
-- Gestiona las operaciones mediante Django ORM.
-- Devuelve las respuestas correspondientes al navegador.
-
-**Base de datos (SQLite):**
-
-- Almacena usuarios y negocios.
-- Guarda productos y categorías.
-- Registra proveedores y movimientos.
-- Almacena ventas, alertas y configuraciones.
-- Proporciona la información solicitada por Django.
-
-### 5. Arquitectura MVT (Model-View-Template)
-
-Django utiliza el patrón arquitectónico MVT (Model-View-Template), que permite organizar el código y separar la gestión de datos, la lógica de negocio y la presentación visual.
-
-#### Diagrama del patrón MVT
+#### Diagrama MVT
 
 ```mermaid
 flowchart TD
@@ -103,94 +78,34 @@ flowchart TD
     C --> D["MODEL<br/>Gestiona los datos"]
     D <--> E[("Base de datos")]
     D --> C
-    C --> F["TEMPLATE<br/>Genera la interfaz HTML"]
+    C --> F["TEMPLATE<br/>Genera la página HTML"]
     F --> G["Respuesta HTTP"]
     G --> H["Navegador del usuario"]
 ```
 
-#### Componentes del patrón MVT
+**Componentes del patrón MVT:**
 
-**1. Model (Modelo)**
+**Model (Modelo):**
 
-Es la capa encargada de definir la estructura de los datos y las relaciones entre las entidades del sistema.
+Se encarga de definir y gestionar los datos de la aplicación. En Stockly representa los productos, usuarios, proveedores, ventas y movimientos de inventario.
 
-En Stockly, los modelos representan:
+**View (Vista):**
 
-- Negocios.
-- Usuarios.
-- Productos.
-- Categorías.
-- Proveedores.
-- Movimientos.
-- Ventas.
-- Detalles de ventas.
-- Alertas.
-- Configuraciones.
+Se encarga de recibir las solicitudes del usuario, ejecutar la lógica del sistema, consultar o modificar los datos y enviar la información correspondiente a las plantillas.
 
-Los modelos utilizan Django ORM para interactuar con la base de datos.
+**Template (Plantilla):**
 
-**2. View (Vista)**
+Se encarga de presentar la información mediante páginas HTML, utilizando CSS para dar estilo y diseño a la interfaz.
 
-Es la capa encargada de procesar las solicitudes realizadas por los usuarios.
+#### Flujo de una petición
 
-Sus responsabilidades incluyen:
-
-- Recibir las peticiones.
-- Validar los datos.
-- Ejecutar la lógica del negocio.
-- Consultar o modificar los modelos.
-- Aplicar los permisos correspondientes.
-- Enviar información a las plantillas.
-
-**3. Template (Plantilla)**
-
-Es la capa responsable de presentar la información al usuario mediante archivos HTML.
-
-En Stockly permite mostrar:
-
-- Dashboard.
-- Tablas de productos.
-- Formularios.
-- Paneles de administración.
-- Gráficas estadísticas.
-- Alertas y reportes.
-
-Se utiliza el sistema de plantillas de Django junto con HTML5, CSS3, Bootstrap y JavaScript.
-
-### 6. Flujo de una petición en Stockly
-
-Cuando un usuario realiza una operación dentro del sistema, se ejecuta el siguiente proceso:
-
-1. El usuario interactúa con la plataforma desde su navegador.
-2. El navegador envía una petición HTTP al servidor Django.
+1. El usuario realiza una acción desde el navegador.
+2. Django recibe la petición HTTP.
 3. El sistema de URLs identifica la ruta correspondiente.
-4. La View recibe la solicitud y ejecuta la lógica necesaria.
-5. La View consulta o modifica los datos mediante los Models.
-6. Django ORM realiza las operaciones correspondientes en la base de datos.
-7. La información obtenida se envía al Template.
+4. La View procesa la solicitud.
+5. La View consulta o modifica los datos mediante el Model.
+6. El Model interactúa con la base de datos.
+7. La View envía la información al Template.
 8. El Template genera el contenido HTML.
-9. Django devuelve una respuesta HTTP al navegador.
+9. Django devuelve la respuesta al navegador.
 10. El usuario visualiza el resultado de la operación.
-
-### 7. Tecnologías utilizadas
-
-- **Python:** lenguaje de programación principal.
-- **Django:** framework para el desarrollo backend.
-- **SQLite:** sistema gestor de base de datos durante el desarrollo.
-- **HTML5:** estructura de las páginas.
-- **CSS3:** diseño y estilos visuales.
-- **JavaScript:** interactividad del sistema.
-- **Bootstrap 5:** diseño responsive.
-- **Chart.js:** visualización de estadísticas.
-- **Pillow:** procesamiento de imágenes.
-- **OpenPyXL:** generación de archivos Excel.
-- **ReportLab:** generación de reportes PDF.
-
-### 8. Objetivo del proyecto
-
-Desarrollar una plataforma web funcional, segura y escalable que permita a pequeños y medianos negocios optimizar la gestión de sus inventarios, reducir errores operativos, prevenir pérdidas económicas y mejorar la toma de decisiones mediante información organizada y actualizada.
-
----
-
-**Stockly — Controla tu inventario. Anticípate a los problemas. Haz crecer tu negocio.**
-
